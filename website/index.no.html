@@ -1796,6 +1796,7 @@ body::before{content:""!important;display:block!important;position:absolute!impo
 </div>
 
 <script src="classes.js"></script>
+<script src="planner.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2059,9 +2060,11 @@ body::before{content:""!important;display:block!important;position:absolute!impo
     } else {
       const p0 = plans[ans.goal], gi = Q[0].o.findIndex(o => o[0] === ans.goal), ph = (phases[cur] || {}).key;
       const LP = window.SH_PLANS && SH_PLANS[gi === 0 || (gi === 2 && (ph === 'fol' || ph === 'ovu')) ? 'energi' : 'ro'];
-      const LD = LP && LP.days && LP.days.length === 7 ? LP.days : null; /* real classes from the studio's weekly plan */
+      /* plan built from all answers (phase, goal, time, level) out of the real studio classes; see planner.js */
+      const BP = window.SH_BUILD ? SH_BUILD(gi, ph, Q[1].o.findIndex(o => o[0] === ans.time), Q[2].o.findIndex(o => o[0] === ans.level)) : null;
+      const LD = BP ? BP.days : (LP && LP.days && LP.days.length === 7 ? LP.days : null);
       const typeOf = d => !d ? 'R' : /pilates|sculpt|burn|core|armer|booty|kjerne|matte/i.test(d.name) ? 'P' : 'Y';
-      const p = LD ? {name: p0.name, week: LD.map(typeOf)} : p0;
+      const p = BP ? {name: p0.name, week: BP.week} : LD ? {name: p0.name, week: LD.map(typeOf)} : p0;
       const dur = ans.time.split(' ')[0];
       body.innerHTML = `<div class="q-step swap">
         <span class="q-count">Din plan er klar</span>
@@ -2102,7 +2105,7 @@ body::before{content:""!important;display:block!important;position:absolute!impo
         const n = $('#lf-name').value.trim();
         const btn = $('#leadForm [type=submit]'); btn.disabled = true; err.textContent = '';
         const props = {sh_lang:'no', sh_plan_name:p.name, sh_minutes:String(mins), sh_level:ans.level, sh_goal:ans.goal, sh_phase:(phases[cur] || {}).name || ''};
-        if (LD) { props.sh_plan_url = LP.url; LD.forEach((d, i) => { props['sh_day' + (i + 1)] = d ? d.name + ' · ' + d.min + ' min' : 'Hviledag'; props['sh_thumb' + (i + 1)] = d ? d.thumb : ''; props['sh_link' + (i + 1)] = d ? d.url : LP.url; }); } else
+        if (LD) { props.sh_plan_url = BP ? BP.url : LP.url; LD.forEach((d, i) => { props['sh_day' + (i + 1)] = d ? d.name + ' · ' + d.min + ' min' : 'Hviledag'; props['sh_thumb' + (i + 1)] = d ? d.thumb : ''; props['sh_link' + (i + 1)] = d ? d.url : LP.url; }); } else
         p.week.forEach((t, i) => { const arr = CL[t], c = arr[i % arr.length], m = t === 'R' ? Math.max(10, Math.round(mins * .6)) : mins; props['sh_day' + (i + 1)] = c[0] + ' · ' + m + ' min'; props['sh_thumb' + (i + 1)] = KL_THUMB[t]; });
         klSubscribe(em, n, props).then(ok => {
           if (ok === false) { btn.disabled = false; err.textContent = 'Noe gikk galt. Prøv igjen om litt.'; return; }
