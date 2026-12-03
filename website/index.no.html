@@ -15,6 +15,11 @@ html:not(.pb-off) .mnav{padding-top:calc(132px + env(safe-area-inset-top,0px))!i
 </style>
 <script>/* hide the birthday bar after 6 Dec 2026 (Oslo time) */
 try{if(Date.now()>Date.parse('2026-12-06T23:59:59+01:00'))document.documentElement.classList.add('pb-off')}catch(e){}</script>
+<style>/* pricing photo full-bleed on mobile */
+@media (max-width:899px){
+  #priser .pv2-copy{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important;aspect-ratio:1/1.05}
+}
+</style>
 </head><body>
 <title>Sjelehagen Norsk</title><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-64.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
