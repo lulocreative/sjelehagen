@@ -1,21 +1,5 @@
 <!doctype html>
-<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>/* promo bar (birthday offer, ends 6.12) */
-.promo-bar{display:flex;overflow:hidden;background:#5ee6d6;color:#1d3a37;text-decoration:none;font:400 .82rem/1 var(--f-body);letter-spacing:.01em;height:36px;align-items:center;white-space:nowrap}
-.promo-bar:hover{color:#1d3a37}
-.pb-track{display:flex;flex-shrink:0;animation:pbScroll 55s linear infinite}
-.promo-bar:hover .pb-track{animation-play-state:paused}
-.pb-item{display:inline-block;padding-right:26px}
-.pb-item b{font-weight:600}
-.pb-item i{font-style:normal;color:#1d3a37;opacity:.55;font-size:.7rem;margin-left:26px}
-.pb-code{background:rgba(255,255,255,.4);color:#1d3a37;font-weight:600;letter-spacing:.1em;padding:3px 9px;border-radius:6px;margin:0 3px}
-@keyframes pbScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.pb-track{animation:none}.pb-track+.pb-track{display:none}.promo-bar{justify-content:flex-start;overflow-x:auto}}
-html.pb-off .promo-bar{display:none}
-html:not(.pb-off) .mnav{padding-top:calc(132px + env(safe-area-inset-top,0px))!important}
-</style>
-<script>/* hide the birthday bar after 6 Dec 2026 (Oslo time) */
-try{if(Date.now()>Date.parse('2026-12-06T23:59:59+01:00'))document.documentElement.classList.add('pb-off')}catch(e){}</script>
-<style>/* pricing photo full-bleed on mobile */
+<html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>/* pricing photo full-bleed on mobile */
 @media (max-width:899px){
   #priser .pv2-copy{margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important;aspect-ratio:1/1.05}
 }
@@ -1410,9 +1394,6 @@ body::before{content:""!important;display:block!important;position:absolute!impo
 </svg>
 
 <header class="top" id="top">
-  <a class="promo-bar" id="promoBar" href="#priser" aria-label="Bursdagstilbud: Koden SHBURSDAG gir 30% på alle medlemskap ut livet, eller til du sier opp. Gjelder til og med 6. desember.">
-    <span class="pb-track" aria-hidden="true"><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span></span><span class="pb-track" aria-hidden="true"><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span><span class="pb-item"><b>Bursdagstilbud:</b> Koden <span class="pb-code">SHBURSDAG</span> gir 30% på alle medlemskap ut livet (eller til du sier opp). Gjelder t.o.m. 6.12<i aria-hidden="true">✦</i></span></span>
-  </a>
   <div class="wrap">
     <a class="logo" href="#" aria-label="Sjelehagen forside"><span class="lg" aria-hidden="true"><span class="lg-leaf"><img class="lf-w" src="img/logo-leaves-white.png" alt="" width="101" height="64"><img class="lf-c" src="img/logo-leaves.png" alt="" width="101" height="64"></span><span class="lg-word"><img class="lw-d" src="img/logo-word.png" alt="" width="310" height="64"><img class="lw-w" src="img/logo-word-white.png" alt="" width="310" height="64"></span></span><span class="sr-only">Sjelehagen</span></a>
     <nav class="nav" aria-label="Hovedmeny">
