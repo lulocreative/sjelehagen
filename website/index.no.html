@@ -1766,17 +1766,16 @@ body::before{content:""!important;display:block!important;position:absolute!impo
 <dialog class="promo" id="promo" aria-labelledby="promoTitle">
   <div class="promo-card">
     <button class="promo-x" type="button" id="promoX" aria-label="Lukk"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="promo-media"><img src="img/plan-ro-calm.webp" alt="Cecilie i palmehagen" width="800" height="500" decoding="async"></div>
+    <div class="promo-media"><img src="img/promo-jul.webp" alt="Varm chai, levende lys og appelsiner på et kjøkkenbord i desember" width="800" height="500" decoding="async"></div>
     <div class="promo-body" id="promoBody">
-      <span class="eyebrow">Gratis guide</span>
-      <h2 id="promoTitle">Lev i kontakt med <em>kroppen din.</em></h2>
-      <p class="promo-sub">Få <b>Syklus-kompasset</b>: dine 4 faser forklart, rett i innboksen.</p>
-      <ul class="promo-phases"><li>Indre vinter</li><li>Indre vår</li><li>Indre sommer</li><li>Indre høst</li></ul>
+      <span class="eyebrow">Gratis juleguide</span>
+      <h2 id="promoTitle">En rolig <em>jul.</em></h2>
+      <p class="promo-sub">Få <b>Juleguiden</b>: små ritualer og varme oppskrifter til en rolig desember, rett i innboksen.</p>
       <form class="promo-form" id="promoForm" novalidate>
         <label class="sr" for="promo-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">E-post</label>
         <input id="promo-email" type="email" autocomplete="email" inputmode="email" placeholder="Din e-post">
         <span class="promo-err" id="promoErr" aria-live="polite"></span>
-        <button class="btn btn-cta btn-block" type="submit">Send meg guiden <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></button>
+        <button class="btn btn-cta btn-block" type="submit">Send meg juleguiden <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></button>
         <p class="promo-fine">Ved å legge igjen e-posten din blir du med på Sjelehagens e-postliste. Meld deg av når du vil.</p>
       </form>
       <button class="promo-no" type="button" id="promoNo">Nei takk, kanskje senere</button>
@@ -1840,8 +1839,8 @@ body::before{content:""!important;display:block!important;position:absolute!impo
   /* Promo pop-up: opens 5 s after load, once per visit; Esc, X, backdrop or "no thanks" closes */
   const promo = $('#promo');
   if (promo && promo.showModal) {
-    let seen = false; try { seen = sessionStorage.getItem('sh-promo') === '1'; } catch (e) {}
-    const remember = () => { try { sessionStorage.setItem('sh-promo', '1'); } catch (e) {} };
+    let seen = false; try { seen = sessionStorage.getItem('sh-promo-jul') === '1'; } catch (e) {}
+    const remember = () => { try { sessionStorage.setItem('sh-promo-jul', '1'); } catch (e) {} };
     let opener = null;
     const close = () => { promo.close(); };
     promo.addEventListener('close', () => { remember(); if (opener && opener.focus) opener.focus(); });
@@ -1852,15 +1851,18 @@ body::before{content:""!important;display:block!important;position:absolute!impo
       if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { setTimeout(tryOpen, 4000); return; }
       opener = a; promo.showModal();
     };
-    if (!seen) setTimeout(tryOpen, 5000);
+    /* Christmas pop-up only until 26 Dec 2026; after that no pop-up shows */
+    const julOn = Date.now() < Date.parse('2026-12-27T00:00:00+01:00');
+    if (!seen && julOn) setTimeout(tryOpen, 5000);
     $('#promoForm').addEventListener('submit', e => {
       e.preventDefault();
       const v = $('#promo-email').value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('#promoErr').textContent = 'Skriv inn en gyldig e-postadresse, for eksempel navn@epost.no.'; $('#promo-email').focus(); return; }
       remember();
-      /* Klaviyo: list "Freebie-sykluskompasset" -> live flow "Freebie + Nurture Flow Sykluskompasset guide" sends the guide */
-      klSubscribe(v, '', {sh_lang:'no', sh_source:'website-popup'}, 'QRAa3X', 'Website pop-up – Sykluskompasset (no)');
-      $('#promoBody').innerHTML = `<div class="promo-ok swap"><span class="eyebrow">Gratis guide</span><h2 id="promoTitle">Guiden er på vei.</h2><p class="promo-sub">Sjekk innboksen din for Syklus-kompasset. Vil du prøve en økt allerede i dag?</p><a class="btn btn-cta" href="https://studio.sjelehagen.no/register" id="promoGo">Start 7 dager gratis <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></a></div>`;
+      /* Klaviyo: list "Freebie-julehefte 2026" (V5rZJ8) -> live flow "Freebie Juleguide 2026" sends the guide.
+         The Sykluskompasset pop-up (list QRAa3X) is switched off for Christmas. */
+      klSubscribe(v, '', {sh_lang:'no', sh_source:'website-popup-jul'}, 'V5rZJ8', 'Email Popup + Freebie-julehefte 2026');
+      $('#promoBody').innerHTML = `<div class="promo-ok swap"><span class="eyebrow">Gratis juleguide</span><h2 id="promoTitle">Juleguiden er på vei.</h2><p class="promo-sub">Sjekk innboksen din. Vil du prøve en rolig økt allerede i dag?</p><a class="btn btn-cta" href="https://studio.sjelehagen.no/register" id="promoGo">Start 7 dager gratis <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></a></div>`;
       $('#promoGo').onclick = () => promo.close();
     });
   }
