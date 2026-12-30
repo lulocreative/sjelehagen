@@ -1327,6 +1327,14 @@ body::before{display:none!important}
   .promo-media img{width:100%;height:100%;object-fit:cover}
   .promo-body{flex:none!important}
 }
+/* Pop-up on larger screens: the photo gives way on low screens, so the headline is never covered */
+@media (min-width:700px){
+  .promo-card{display:flex!important;flex-direction:column!important;overflow-y:auto!important}
+  .promo-media{flex:none!important;aspect-ratio:auto!important;height:clamp(150px,calc(100svh - 620px),280px)!important;min-height:0!important}
+  .promo-media img{object-position:50% 15%!important}
+  .promo-body{flex:none!important}
+}
+
 /* While the pop-up is open the page behind it does not scroll */
 html.promo-lock,html.promo-lock body{overflow:hidden!important}
 html:has(dialog.promo[open]),html:has(dialog.promo[open]) body{overflow:hidden!important}
@@ -1781,17 +1789,18 @@ body::before{content:""!important;display:block!important;position:absolute!impo
 <dialog class="promo" id="promo" aria-labelledby="promoTitle">
   <div class="promo-card">
     <button class="promo-x" type="button" id="promoX" aria-label="Lukk"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="promo-media"><img src="img/promo-jul.webp" alt="Varm chai, levende lys og appelsiner på et kjøkkenbord i desember" width="800" height="500" decoding="async"></div>
+    <div class="promo-media"><img src="img/plan-ro-calm.webp" alt="Cecilie puster med en hånd på brystet under palmene" width="800" height="500" decoding="async"></div>
     <div class="promo-body" id="promoBody">
-      <span class="eyebrow">Gratis juleguide</span>
-      <h2 id="promoTitle">En rolig <em>jul.</em></h2>
-      <p class="promo-sub">Få <b>Juleguiden</b>: små ritualer og varme oppskrifter til en rolig desember, rett i innboksen.</p>
+      <h2 id="promoTitle">Myk <em>start</em></h2>
+      <p class="promo-sub">Fem rolige morgener sammen, 4. til 8. januar. Hver dag får du en liten video fra meg, et enkelt morgenritual og en kort økt hjemme. Det er gratis, og alle kan være med.</p>
       <form class="promo-form" id="promoForm" novalidate>
-        <label class="sr" for="promo-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">E-post</label>
-        <input id="promo-email" type="email" autocomplete="email" inputmode="email" placeholder="Din e-post">
+        <label class="sr-only" for="promo-name">Fornavn</label>
+        <input id="promo-name" type="text" autocomplete="given-name" placeholder="Fornavn">
+        <label class="sr-only" for="promo-email">E-post</label>
+        <input id="promo-email" type="email" autocomplete="email" inputmode="email" placeholder="E-post">
         <span class="promo-err" id="promoErr" aria-live="polite"></span>
-        <button class="btn btn-cta btn-block" type="submit">Send meg juleguiden <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></button>
-        <p class="promo-fine">Ved å legge igjen e-posten din blir du med på Sjelehagens e-postliste. Meld deg av når du vil.</p>
+        <button class="btn btn-cta btn-block" type="submit">Bli med på Myk start</button>
+        <p class="promo-fine">Du får én mail hver morgen i de fem dagene, og av og til et brev fra Sjelehagen etterpå. Du kan melde deg av når du vil.</p>
       </form>
       <button class="promo-no" type="button" id="promoNo">Nei takk, kanskje senere</button>
     </div>
@@ -1854,8 +1863,8 @@ body::before{content:""!important;display:block!important;position:absolute!impo
   /* Promo pop-up: opens 5 s after load, once per visit; Esc, X, backdrop or "no thanks" closes */
   const promo = $('#promo');
   if (promo && promo.showModal) {
-    let seen = false; try { seen = sessionStorage.getItem('sh-promo-jul') === '1'; } catch (e) {}
-    const remember = () => { try { sessionStorage.setItem('sh-promo-jul', '1'); } catch (e) {} };
+    let seen = false; try { seen = sessionStorage.getItem('sh-popup-mykstart') === '1'; } catch (e) {}
+    const remember = () => { try { sessionStorage.setItem('sh-popup-mykstart', '1'); } catch (e) {} };
     let opener = null;
     const close = () => { promo.close(); };
     promo.addEventListener('close', () => { remember(); if (opener && opener.focus) opener.focus(); });
@@ -1866,19 +1875,22 @@ body::before{content:""!important;display:block!important;position:absolute!impo
       if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName)) { setTimeout(tryOpen, 4000); return; }
       opener = a; promo.showModal();
     };
-    /* Christmas pop-up only until 26 Dec 2026; after that no pop-up shows */
-    const julOn = Date.now() < Date.parse('2026-12-27T00:00:00+01:00');
-    if (!seen && julOn) setTimeout(tryOpen, 5000);
+    /* Myk start pop-up: open for sign-ups until the programme starts on Monday 4 January 2027 */
+    const mykOn = Date.now() < Date.parse('2027-01-05T00:00:00+01:00');
+    if (!seen && mykOn) setTimeout(tryOpen, 5000);
+    /* Klaviyo list "Myk start 2027" */
+    const MYK_LIST = 'WrRrv2';
     $('#promoForm').addEventListener('submit', e => {
       e.preventDefault();
-      const v = $('#promo-email').value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { $('#promoErr').textContent = 'Skriv inn en gyldig e-postadresse, for eksempel navn@epost.no.'; $('#promo-email').focus(); return; }
-      remember();
-      /* Klaviyo: list "Freebie-julehefte 2026" (V5rZJ8) -> live flow "Freebie Juleguide 2026" sends the guide.
-         The Sykluskompasset pop-up (list QRAa3X) is switched off for Christmas. */
-      klSubscribe(v, '', {sh_lang:'no', sh_source:'website-popup-jul'}, 'V5rZJ8', 'Email Popup + Freebie-julehefte 2026');
-      $('#promoBody').innerHTML = `<div class="promo-ok swap"><span class="eyebrow">Gratis juleguide</span><h2 id="promoTitle">Juleguiden er på vei.</h2><p class="promo-sub">Sjekk innboksen din. Vil du prøve en rolig økt allerede i dag?</p><a class="btn btn-cta" href="https://studio.sjelehagen.no/register" id="promoGo">Start 7 dager gratis <svg class="arr" width="18" height="18"><use href="#arrow"/></svg></a></div>`;
-      $('#promoGo').onclick = () => promo.close();
+      const n = $('#promo-name').value.trim(), v = $('#promo-email').value.trim(), err = $('#promoErr');
+      if (!n) { err.textContent = 'Skriv inn fornavnet ditt.'; $('#promo-name').focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.textContent = 'Skriv inn en gyldig e-postadresse, for eksempel navn@epost.no.'; $('#promo-email').focus(); return; }
+      const btn = $('#promoForm [type=submit]'); btn.disabled = true; err.textContent = '';
+      klSubscribe(v, n, {sh_lang:'no', sh_source:'website-popup-mykstart'}, MYK_LIST, 'Popup Myk start 2027').then(ok => {
+        if (!ok) { btn.disabled = false; err.textContent = 'Noe gikk galt. Prøv igjen om litt.'; return; }
+        remember();
+        $('#promoBody').innerHTML = `<div class="promo-ok swap"><h2 id="promoTitle">Myk <em>start</em></h2><p class="promo-sub">Så fint at du blir med! Den første mailen kommer mandag 4. januar. Sjekk gjerne søppelpost og Reklame hvis du ikke finner den.</p></div>`;
+      });
     });
   }
 
